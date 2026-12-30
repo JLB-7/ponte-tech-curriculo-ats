@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Match analysis and the ATS resume builder are pure, deterministic functions in `src/lib/ats.ts` over the dictionary in `src/lib/skills.ts`; never call AI for them. Why: the owner requires a transparent, explainable rule.
+- AI is used only through server functions in `src/lib/ia.functions.ts` (helper in `ia.server.ts`), returning a typed `{ ok }` result so the UI can fall back without breaking. Why: AI failure must never block the app.
+- No database or auth; user text persists only in `localStorage` via `src/lib/storage.ts`. Why: explicit product scope.
+- PDF export is text-only jsPDF in `src/lib/pdf.ts` (single column, no images or tables). Why: ATS readability.
